@@ -1,0 +1,22 @@
+# build output
+/target/
+/code/target/
+/code/dist/
+/token-ball.exe
+/token-ball.exe.WebView2/
+*.pos
+*.pdb
+
+# local build mirror (rsproxy) not needed by other contributors
+/code/.cargo/
+
+# local design sources / archives, not part of the public repo
+/TokenBall_UI_UX_v2_HighIntensity/
+/TokenBall_UI_UX_v2_HighIntensity.zip
+/TokenBall_UI_UX_v3_UltraThreshold/
+/TokenBall_UI_UX_v3_UltraThreshold.zip
+/_ui-schemes/
+
+# OS junk
+Thumbs.db
+.DS_Store
