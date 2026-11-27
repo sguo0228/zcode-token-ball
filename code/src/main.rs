@@ -13,7 +13,7 @@ mod skins;
 
 use std::path::Path;
 use std::process::Command;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 
 use tao::dpi::{LogicalPosition, LogicalSize, PhysicalPosition, Position};
@@ -56,6 +56,21 @@ fn read_saved_pos(path: &Path) -> Option<(i32, i32)> {
     let x = parts.next()?.trim().parse::<i32>().ok()?;
     let y = parts.next()?.trim().parse::<i32>().ok()?;
     Some((x, y))
+}
+
+static LAST_TOGGLE_MS: AtomicU64 = AtomicU64::new(0);
+
+fn toggle_allowed() -> bool {
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_millis() as u64)
+        .unwrap_or(0);
+    let last = LAST_TOGGLE_MS.load(Ordering::Relaxed);
+    if now.saturating_sub(last) < 350 {
+        return false;
+    }
+    LAST_TOGGLE_MS.store(now, Ordering::Relaxed);
+    true
 }
 
 fn pos_in_monitor(x: i32, y: i32, width: u32, height: u32) -> bool {
@@ -232,7 +247,11 @@ fn main() -> wry::Result<()> {
         let mut builder = WebViewBuilder::new_with_web_context(&mut web_context)
             .with_transparent(true)
             .with_ipc_handler(move |req: wry::http::Request<String>| match req.body().as_str() {
-                "toggle" => toggle_panel(&ball_for_ipc, &panel_for_ipc, &shown_for_ipc),
+                "toggle" => {
+                    if toggle_allowed() {
+                        toggle_panel(&ball_for_ipc, &panel_for_ipc, &shown_for_ipc);
+                    }
+                }
                 "drag" => {
                     let _ = ball_for_ipc.drag_window();
                 }

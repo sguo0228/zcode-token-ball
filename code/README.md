@@ -2,7 +2,7 @@
 
 把 ZCode 的用量监控做成桌面常驻组件：左边缘/任意位置的**能量环球**，点一下展开**卡片式面板**。
 **单 exe，直读本地 SQLite，不依赖 Python 或 Rust 运行时**（运行端只需要系统 WebView2）。
-内置默认 UI 为 v3（UltraThreshold）方案的 **`4_棱镜光谱晶体`**，其余四套可从 `skins\` 切换。
+内置默认 UI 为 v5（DistinctPanels）方案的 **`4_棱镜光谱晶体`（Prism Glass）**，其余四套可从 `skins\` 切换，五套面板布局各不相同。
 
 ## 形态
 
@@ -41,7 +41,7 @@ exe 旁的 `skins\<名称>\{ball,panel}.html` 会被自动识别，**切换不�
 - 面板左下角 `◐`：打开皮肤列表（默认 + 所有 `skins\` 下的方案）
 - 快捷键 `Ctrl+Shift+U`：按列表循环切换
 - 选择写入 `token-ball.skin`，下次启动恢复；切换后球和面板同时重载
-- 内置默认 UI 已烘焙为 v3 的 `4_棱镜光谱晶体`；`skins\` 下保留 `1/2/3/5` 四套 v3 方案可切换
+- 内置默认 UI 已烘焙为 v5 的 `4_棱镜光谱晶体`（Prism Glass）；`skins\` 下保留 `1/2/3/5` 四套 v5 方案（Singularity / Cyber HUD / Chronograph / Solar Foundry）可切换
 - 添加新 UI：把含 `ball.html` + `panel.html` 的文件夹放进 `skins\` 即可
 - 自定义目录：`set TOKEN_BALL_SKINS=D:\path\to\skins`
 - 没有 `skins\` 目录时自动使用编译进 exe 的内置 UI（棱镜光谱晶体），单 exe 仍可独立运行
@@ -88,7 +88,7 @@ copy target\release\token-ball.exe ..\token-ball.exe
 2. 有 WebView2 运行时（Win10/11 自带；缺失时安装 Evergreen Runtime）
 3. 双击运行即可；**不需要 Python / Rust / 本插件**
 
-只拷 exe 时使用内置 UI（v3 棱镜光谱晶体）；把 `skins\` 一起拷过去就能切换另外四套 v3 UI。
+只拷 exe 时使用内置 UI（v5 Prism Glass）；把 `skins\` 一起拷过去就能切换另外四套 v5 UI。
 可选：`set ZCODE_DB=D:\path\db.sqlite` 指定其他数据库。
 
 运行期文件（WebView2 缓存、球/面板位置、当前皮肤）全部写在 `%LOCALAPPDATA%\TokenBall`，

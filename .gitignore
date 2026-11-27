@@ -11,11 +11,11 @@
 /code/.cargo/
 
 # local design sources / archives, not part of the public repo
-/TokenBall_UI_UX_v2_HighIntensity/
-/TokenBall_UI_UX_v2_HighIntensity.zip
-/TokenBall_UI_UX_v3_UltraThreshold/
-/TokenBall_UI_UX_v3_UltraThreshold.zip
+/ui/
 /_ui-schemes/
+
+# IDE
+/.idea/
 
 # OS junk
 Thumbs.db

@@ -10,129 +10,90 @@
   html,body{width:100%;height:100%;margin:0;background:transparent;overflow:hidden;user-select:none}
   body{display:grid;place-items:center;color:var(--text);font-variant-numeric:tabular-nums;
     font:12px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
-
   .stage{position:relative;width:112px;height:112px;display:grid;place-items:center}
   #fx{position:absolute;inset:0;width:112px;height:112px;pointer-events:none;z-index:2}
+  .wrap{position:relative;z-index:3;width:96px;height:96px;cursor:grab;--p01:0;--pall:0;--spin:8.5s;--spin-rev:12s;display:grid;place-items:center}
+  .wrap.pop{animation:popJump .36s cubic-bezier(.18,1.6,.35,1)}
+  @keyframes popJump{0%{transform:scale(.82)}55%{transform:scale(1.15)}100%{transform:scale(1)}}
 
-  .wrap{position:relative;z-index:3;width:96px;height:96px;cursor:grab;
-    --p01:0;--p12:0;--p23:0;--pall:0;--spin:8.5s;--spin-rev:12s;
-    display:grid;place-items:center;transition:transform .2s cubic-bezier(.22,1,.36,1)}
-  .wrap:active{cursor:grabbing}
-  .wrap:hover{transform:scale(1.03)}
+  .wrap[data-tier="2"] .core{animation:t2 .20s infinite linear}
+  .wrap[data-tier="3"] .core{animation:t3 .11s infinite linear}
+  .wrap[data-tier="4"] .core{animation:t4 .075s infinite linear}
+  .wrap[data-tier="5"] .core{animation:t5 .055s infinite linear}
+  .wrap[data-tier="6"] .core{animation:t6 .042s infinite linear}
+  .wrap[data-tier="7"] .core{animation:t7 .032s infinite linear}
+  @keyframes t2{0%,100%{transform:translate(0,0)}50%{transform:translate(.6px,-.6px)}}
+  @keyframes t3{0%,100%{transform:translate(0,0)}25%{transform:translate(-1.2px,.9px)}50%{transform:translate(1.1px,-1.1px)}75%{transform:translate(.9px,1.2px)}}
+  @keyframes t4{0%,100%{transform:translate(0,0) scale(1.02)}25%{transform:translate(-1.6px,1.3px) scale(1.04)}50%{transform:translate(1.5px,-1.4px) scale(1.01)}75%{transform:translate(1.3px,1.5px) scale(1.04)}}
+  @keyframes t5{0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(-2.0px,1.6px) rotate(-1.5deg)}50%{transform:translate(1.9px,-1.8px) rotate(1.5deg)}75%{transform:translate(-1.5px,-1.9px) rotate(-1deg)}}
+  @keyframes t6{0%,100%{transform:translate(0,0) scale(1.04)}20%{transform:translate(-2.3px,1.8px) scale(1.07)}40%{transform:translate(2.2px,-2.0px) scale(1.02)}60%{transform:translate(-1.9px,-2.1px) scale(1.07)}80%{transform:translate(2.3px,1.7px) scale(1.03)}}
+  @keyframes t7{0%,100%{transform:translate(0,0) scale(1.06)}20%{transform:translate(-2.6px,2.1px) scale(1.09) rotate(-2deg)}40%{transform:translate(2.5px,-2.3px) scale(1.03) rotate(2deg)}60%{transform:translate(-2.2px,-2.4px) scale(1.09) rotate(-1.5deg)}80%{transform:translate(2.6px,2.0px) scale(1.04) rotate(1.5deg)}}
 
-  .wrap.pop{animation:popJump .38s cubic-bezier(.18,1.5,.35,1)}
-  @keyframes popJump{0%{transform:scale(.84)}55%{transform:scale(1.13)}100%{transform:scale(1)}}
+  .halo{position:absolute;inset:-7px;border-radius:50%;pointer-events:none;transition:all .18s;opacity:calc(.15 + var(--p01) * .55);background:radial-gradient(circle, #f97316aa 0%, transparent 72%)}
+  .wrap[data-tier="2"] .halo{opacity:.88;background:radial-gradient(circle, #ef4444dd 0%, transparent 74%)}
+  .wrap[data-tier="3"] .halo{opacity:.95;background:radial-gradient(circle, #f59e0bff 0%, transparent 75%)}
+  .wrap[data-tier="4"] .halo{opacity:1;background:radial-gradient(circle, #facc15ff 0%, transparent 76%)}
+  .wrap[data-tier="5"] .halo{opacity:1;background:radial-gradient(circle, #ff3b30 0%, transparent 76%)}
+  .wrap[data-tier="6"] .halo{opacity:1;background:radial-gradient(circle, #fde047 0%, transparent 76%)}
+  .wrap[data-tier="7"] .halo{opacity:1;background:radial-gradient(circle, #ffffff 0%, #ffffff 48%, transparent 76%)}
 
-  .wrap[data-tier="2"] .core{animation:tremorLow .20s infinite linear}
-  .wrap[data-tier="3"] .core{animation:tremorMid .10s infinite linear}
-  .wrap[data-tier="4"] .core{animation:tremorMax .06s infinite linear}
-
-  @keyframes tremorLow{
-    0%,100%{transform:translate(0,0)}
-    50%{transform:translate(.6px,-.6px)}
-  }
-  @keyframes tremorMid{
-    0%,100%{transform:translate(0,0)}
-    25%{transform:translate(-1.3px,1.0px)}
-    50%{transform:translate(1.2px,-1.2px)}
-    75%{transform:translate(1.0px,1.3px)}
-  }
-  @keyframes tremorMax{
-    0%,100%{transform:translate(0,0) scale(1.03)}
-    20%{transform:translate(-1.9px,1.5px) scale(1.06)}
-    40%{transform:translate(1.8px,-1.6px) scale(1.01)}
-    60%{transform:translate(-1.6px,-1.7px) scale(1.06)}
-    80%{transform:translate(1.9px,1.4px) scale(1.02)}
-  }
-
-  .halo{position:absolute;inset:-7px;border-radius:50%;pointer-events:none;transition:all .2s;
-    opacity:calc(.15 + var(--p01) * .55);
-    background:radial-gradient(circle, #fb923caa 0%, transparent 72%)}
-  .wrap[data-tier="2"] .halo{opacity:.88;background:radial-gradient(circle, #ef4444dd 0%, #fb923c55 50%, transparent 74%)}
-  .wrap[data-tier="3"] .halo{opacity:.96;background:radial-gradient(circle, #fde047ff 0%, #ef444477 52%, transparent 75%)}
-  .wrap[data-tier="4"] .halo{opacity:1;background:radial-gradient(circle, #ffffff 0%, #ffffffff 38%, #fde04799 58%, transparent 76%)}
-
-  .ring{position:absolute;inset:3px;border-radius:50%;pointer-events:none;
-    background:repeating-conic-gradient(from 0deg, #fb923c 0deg 22deg, transparent 22deg 30deg);
-    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - (3px + var(--pall) * 5px)), #000 calc(100% - (3px + var(--pall) * 5px)));
-    mask:radial-gradient(farthest-side, transparent calc(100% - (3px + var(--pall) * 5px)), #000 calc(100% - (3px + var(--pall) * 5px)));
-    animation:spin var(--spin) linear infinite;
-    opacity:calc(.3 + var(--p01) * .7);
-    filter:drop-shadow(0 0 calc(3px + var(--pall) * 10px) #fb923c)}
-
+  .ring{position:absolute;inset:3px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(from 0deg, #f97316 0deg 22deg, transparent 22deg 30deg);
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - (3px + var(--pall) * 6px)), #000 calc(100% - (3px + var(--pall) * 6px)));
+    mask:radial-gradient(farthest-side, transparent calc(100% - (3px + var(--pall) * 6px)), #000 calc(100% - (3px + var(--pall) * 6px)));
+    animation:spin var(--spin) linear infinite;opacity:calc(.3 + var(--p01) * .7);filter:drop-shadow(0 0 calc(3px + var(--pall) * 11px) #f97316)}
   .wrap[data-tier="2"] .ring{inset:1px;background:repeating-conic-gradient(from 0deg, #ef4444 0deg 24deg, transparent 24deg 30deg);filter:drop-shadow(0 0 11px #ef4444)}
-  .wrap[data-tier="3"] .ring{inset:0px;background:repeating-conic-gradient(from 0deg, #fde047 0deg 18deg, #ef4444 18deg 25deg, transparent 25deg 30deg);filter:drop-shadow(0 0 13px #fde047)}
-  .wrap[data-tier="4"] .ring{inset:0px;background:repeating-conic-gradient(from 0deg, #ffffff 0deg 16deg, #fb923c 16deg 24deg, transparent 24deg 30deg);filter:drop-shadow(0 0 15px #ffffff)}
+  .wrap[data-tier="3"] .ring{inset:0;background:repeating-conic-gradient(from 0deg, #f59e0b 0deg 18deg, #ef4444 18deg 25deg, transparent 25deg 30deg);filter:drop-shadow(0 0 13px #f59e0b)}
+  .wrap[data-tier="4"] .ring{inset:0;background:conic-gradient(from 0deg,#f59e0b,#facc15,#fff,#f59e0b);filter:drop-shadow(0 0 14px #facc15)}
+  .wrap[data-tier="5"] .ring{inset:0;background:repeating-conic-gradient(from 0deg,#ff3b30 0deg 15deg,#fff 15deg 20deg,transparent 20deg 30deg);filter:drop-shadow(0 0 15px #ff3b30)}
+  .wrap[data-tier="6"] .ring{inset:0;background:conic-gradient(from 0deg,#fde047,#ff3b30,#fff,#fde047);filter:drop-shadow(0 0 16px #fde047)}
+  .wrap[data-tier="7"] .ring{inset:0;background:conic-gradient(from 0deg,#fff,#ffffff,#fde047,#ff3b30,#fff);filter:drop-shadow(0 0 18px #fff)}
 
-  .ring2{position:absolute;inset:9px;border-radius:50%;pointer-events:none;
-    opacity:0;transform:scale(.7);
-    background:conic-gradient(from 180deg, transparent 0deg, #ef4444 220deg, #ffffff 350deg, transparent 360deg);
-    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 3.8px), #000 calc(100% - 3.8px));
-    mask:radial-gradient(farthest-side, transparent calc(100% - 3.8px), #000 calc(100% - 3.8px));
-    animation:spin var(--spin-rev) linear infinite reverse;
-    transition:opacity .18s, transform .22s cubic-bezier(.2,1.4,.3,1)}
-  .wrap[data-tier="2"] .ring2{opacity:1;transform:scale(1)}
-  .wrap[data-tier="3"] .ring2{opacity:1;transform:scale(1.04);background:conic-gradient(from 180deg, #fde047 0deg, #ffffff 280deg, #ef4444 360deg)}
-  .wrap[data-tier="4"] .ring2{opacity:1;transform:scale(1.06);background:conic-gradient(from 180deg, #ffffff 0deg, #ffffff 180deg, #fde047 360deg)}
+  .ring2{position:absolute;inset:9px;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.7);
+    background:conic-gradient(from 180deg,transparent 0deg,#ef4444 220deg,#fff 350deg,transparent 360deg);
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+    mask:radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+    animation:spin var(--spin-rev) linear infinite reverse;transition:opacity .18s,transform .2s}
+  .wrap[data-tier="2"] .ring2,.wrap[data-tier="3"] .ring2,.wrap[data-tier="4"] .ring2,
+  .wrap[data-tier="5"] .ring2,.wrap[data-tier="6"] .ring2,.wrap[data-tier="7"] .ring2{opacity:1;transform:scale(1.04)}
 
-  .plasma{position:absolute;inset:2px;border-radius:50%;pointer-events:none;
-    opacity:0;transform:scale(.8);
-    background:repeating-conic-gradient(from 0deg, #fde047 0deg 10deg, transparent 10deg 20deg);
-    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 6.5px), #000 calc(100% - 6.5px));
-    mask:radial-gradient(farthest-side, transparent calc(100% - 6.5px), #000 calc(100% - 6.5px));
-    animation:spin calc(var(--spin) * .5) linear infinite;
-    transition:opacity .18s, transform .22s}
-  .wrap[data-tier="3"] .plasma{opacity:.95;transform:scale(1)}
-  .wrap[data-tier="4"] .plasma{opacity:1;transform:scale(1.04);
-    background:repeating-conic-gradient(from 0deg, #ffffff 0deg 9deg, #ffffff 9deg 15deg, transparent 15deg 20deg)}
-
+  .plasma{position:absolute;inset:2px;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.8);
+    background:repeating-conic-gradient(from 0deg,#f59e0b 0deg 10deg,transparent 10deg 20deg);
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 7px));
+    mask:radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 7px));
+    animation:spin calc(var(--spin) * .45) linear infinite;transition:opacity .18s,transform .2s}
+  .wrap[data-tier="3"] .plasma,.wrap[data-tier="4"] .plasma,.wrap[data-tier="5"] .plasma,
+  .wrap[data-tier="6"] .plasma,.wrap[data-tier="7"] .plasma{opacity:1;transform:scale(1.04)}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  .burst,.burst2,.burst3{position:absolute;inset:4px;border-radius:50%;pointer-events:none;opacity:0;border:2.5px solid #fb923c}
+  .burst,.burst2,.burst3{position:absolute;inset:4px;border-radius:50%;pointer-events:none;opacity:0;border:2.5px solid #f97316}
   .wrap[data-tier="2"] .burst,.wrap[data-tier="2"] .burst2{border-color:#ef4444;border-width:3px}
-  .wrap[data-tier="3"] .burst,.wrap[data-tier="3"] .burst2,.wrap[data-tier="3"] .burst3{border-color:#fde047;border-width:3.5px}
-  .wrap[data-tier="4"] .burst,.wrap[data-tier="4"] .burst2,.wrap[data-tier="4"] .burst3{border-color:#ffffff;border-width:4px}
-  .burst.go,.burst2.go,.burst3.go{animation:burst .56s cubic-bezier(.1,.9,.25,1)}
-  @keyframes burst{0%{opacity:1;transform:scale(.75)}100%{opacity:0;transform:scale(1.18)}}
+  .wrap[data-tier="3"] .burst,.wrap[data-tier="3"] .burst2,.wrap[data-tier="3"] .burst3{border-color:#f59e0b;border-width:3.5px}
+  .wrap[data-tier="5"] .burst,.wrap[data-tier="5"] .burst2,.wrap[data-tier="5"] .burst3{border-color:#ff3b30;border-width:4px}
+  .wrap[data-tier="7"] .burst,.wrap[data-tier="7"] .burst2,.wrap[data-tier="7"] .burst3{border-color:#fff;border-width:4.5px}
+  .burst.go,.burst2.go,.burst3.go{animation:burst .52s cubic-bezier(.1,.9,.25,1)}
+  @keyframes burst{0%{opacity:1;transform:scale(.72)}100%{opacity:0;transform:scale(1.19)}}
 
-  .core{position:relative;width:76px;height:76px;border-radius:50%;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    background:radial-gradient(circle at 30% 20%, #2e0f07 0%, #0d0302 72%);
-    box-shadow:0 0 0 1.5px #7c2d1266, inset 0 0 12px #7c2d1233, 0 4px 16px rgba(0,0,0,.85);
-    transition:width .22s cubic-bezier(.2,1.4,.3,1), height .22s cubic-bezier(.2,1.4,.3,1), box-shadow .2s, background .2s}
+  .core{position:relative;width:76px;height:76px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 30% 20%, #151a24 0%, #05070b 74%);
+    box-shadow:0 0 0 1.5px #9a4c3666, inset 0 0 12px #9a4c3633, 0 4px 16px rgba(0,0,0,.85);transition:width .2s,height .2s,box-shadow .2s}
+  .wrap[data-tier="1"] .core{box-shadow:0 0 0 1.5px #f97316aa, inset 0 0 14px #f9731644}
+  .wrap[data-tier="2"] .core{width:66px;height:66px;box-shadow:0 0 0 2px #ef4444, inset 0 0 16px #ef444488, 0 0 15px #ef4444}
+  .wrap[data-tier="3"] .core{width:62px;height:62px;box-shadow:0 0 0 2.5px #f59e0b, inset 0 0 18px #f59e0baa, 0 0 19px #f59e0b}
+  .wrap[data-tier="4"] .core{width:60px;height:60px;box-shadow:0 0 0 2.5px #facc15, inset 0 0 20px #facc15, 0 0 22px #facc15}
+  .wrap[data-tier="5"] .core{width:58px;height:58px;box-shadow:-2.5px 0 0 #ff3b30, 2.5px 0 0 #f97316, 0 0 0 2.5px #ff3b30, inset 0 0 22px #ff3b30}
+  .wrap[data-tier="6"] .core{width:57px;height:57px;box-shadow:-3px 0 0 #fde047, 3px 0 0 #ff3b30, 0 0 0 2.5px #fff, inset 0 0 24px #fde047}
+  .wrap[data-tier="7"] .core{width:56px;height:56px;box-shadow:-3.5px 0 0 #ff3b30, 3.5px 0 0 #fde047, 0 0 0 3px #fff, inset 0 0 26px #fff, 0 0 28px #fff}
 
-  .wrap[data-tier="1"] .core{
-    background:radial-gradient(circle at 30% 20%, #431407 0%, #120402 72%);
-    box-shadow:0 0 0 1.5px #fb923c99, inset 0 0 14px #fb923c44, 0 4px 16px rgba(0,0,0,.85)}
-  .wrap[data-tier="2"] .core{
-    width:66px;height:66px;
-    background:radial-gradient(circle at 30% 20%, #450a0a 0%, #140202 72%);
-    box-shadow:0 0 0 2px #ef4444, inset 0 0 16px #ef444488, 0 0 15px #ef4444bb}
-  .wrap[data-tier="3"] .core{
-    width:61px;height:61px;
-    background:radial-gradient(circle at 30% 20%, #422006 0%, #140801 72%);
-    box-shadow:0 0 0 2.5px #fde047, inset 0 0 18px #fde047aa, 0 0 19px #fde047dd}
-  .wrap[data-tier="4"] .core{
-    width:61px;height:61px;
-    background:radial-gradient(circle at 30% 20%, #572b09 0%, #170902 72%);
-    box-shadow:-2.2px 0 0 #ef4444, 2.2px 0 0 #38bdf8, 0 0 0 2.5px #ffffff, inset 0 0 22px #ffffff, 0 0 24px #ffffff}
-
-  .dot{position:absolute;top:7px;right:9px;width:5px;height:5px;border-radius:50%;background:#475569;transition:.2s}
-  .wrap[data-tier="2"] .dot,.wrap[data-tier="3"] .dot,.wrap[data-tier="4"] .dot{top:5px;right:8px;width:4.5px;height:4.5px}
-  .dot.on{background:#fb923c;box-shadow:0 0 8px #fb923c;animation:pulse 1.1s infinite}
-  .wrap[data-tier="2"] .dot.on{background:#ef4444;box-shadow:0 0 9px #ef4444}
-  .wrap[data-tier="3"] .dot.on{background:#fde047;box-shadow:0 0 10px #fde047}
-  .wrap[data-tier="4"] .dot.on{background:#ffffff;box-shadow:0 0 12px #ffffff}
+  .dot{position:absolute;top:7px;right:9px;width:5px;height:5px;border-radius:50%;background:#475569}
+  .wrap[data-tier="5"] .dot,.wrap[data-tier="6"] .dot,.wrap[data-tier="7"] .dot{top:4px;right:7px;width:4px;height:4px}
+  .dot.on{background:#f97316;box-shadow:0 0 8px #f97316;animation:pulse 1.1s infinite}
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
-
-  .spd{font-family:var(--mono);font-size:21px;font-weight:800;line-height:1;letter-spacing:-.7px;color:#fb923c;transition:all .2s}
+  .spd{font-family:var(--mono);font-size:21px;font-weight:800;line-height:1;letter-spacing:-.8px;color:#f97316}
   .wrap.idle .spd{color:#94a3b8}
-  .wrap[data-tier="2"] .spd{font-size:20px;color:#ffffff;text-shadow:0 0 10px #ef4444, 0 0 3px #ef4444}
-  .wrap[data-tier="3"] .spd{font-size:19px;color:#ffffff;text-shadow:0 0 12px #fde047, 0 0 4px #fde047}
-  .wrap[data-tier="4"] .spd{font-size:19.5px;color:#ffffff;text-shadow:-1.6px 0 0 #ef4444, 1.6px 0 0 #38bdf8, 0 0 14px #ffffff}
-
-  .unit{font-size:7px;color:var(--dim);letter-spacing:.7px;margin-top:2px;font-weight:700}
-  .total{font-family:var(--mono);font-size:9px;color:#f1f5f9;margin-top:1.5px}
+  .wrap[data-tier="2"] .spd,.wrap[data-tier="3"] .spd,.wrap[data-tier="4"] .spd{font-size:19.5px;color:#fff;text-shadow:0 0 10px #f59e0b}
+  .wrap[data-tier="5"] .spd,.wrap[data-tier="6"] .spd,.wrap[data-tier="7"] .spd{font-size:19.5px;color:#fff;text-shadow:-2px 0 0 #ff3b30, 2px 0 0 #fde047, 0 0 15px #fff}
+  .unit{font-size:6.8px;color:var(--dim);letter-spacing:.6px;margin-top:1.5px;font-weight:700}
+  .total{font-family:var(--mono);font-size:8.8px;color:#f1f5f9;margin-top:1px}
   .wrap.offline .spd{color:#f87171;font-size:13px}
   .wrap.offline .unit,.wrap.offline .total{display:none}
   .wrap.confirm .spd{color:#fbbf24;font-size:12px}
@@ -142,13 +103,8 @@
 <div class="stage">
   <canvas id="fx" width="112" height="112"></canvas>
   <div class="wrap idle" id="ball" data-tier="0" data-theme="foundry" title="点击展开面板 · 拖动移动 · 右键两次退出">
-    <span class="halo"></span>
-    <span class="plasma"></span>
-    <span class="ring"></span>
-    <span class="ring2"></span>
-    <span class="burst" id="burst"></span>
-    <span class="burst2" id="burst2"></span>
-    <span class="burst3" id="burst3"></span>
+    <span class="halo"></span><span class="plasma"></span><span class="ring"></span><span class="ring2"></span>
+    <span class="burst" id="burst"></span><span class="burst2" id="burst2"></span><span class="burst3" id="burst3"></span>
     <span class="core">
       <span class="dot" id="dot"></span>
       <b class="spd" id="spd">–</b>
@@ -175,25 +131,14 @@
 
   var confirmUntil = 0;
   var downX = 0, downY = 0, dragging = false, suppressClick = false;
-
   var targetSpeed = 0, shownSpeed = 0;
   var targetTotal = 0, shownTotal = 0;
-  var haveData = false;
-  var lastPulse = 0;
-  var lastTier = 0;
-  var breakthroughFlash = 0;
-  var simMode = false;
+  var haveData = false, lastPulse = 0, lastTier = 0, breakthroughFlash = 0, simMode = false;
 
   var particles = [];
-  var MAX_P = 110;
+  var MAX_P = 160;
   for (var i = 0; i < MAX_P; i++) {
-    particles.push({
-      ang: Math.random() * Math.PI * 2,
-      rad: 20 + Math.random() * 34,
-      spd: 0.5 + Math.random() * 1.6,
-      size: 1.0 + Math.random() * 2.3,
-      type: i % 4
-    });
+    particles.push({ ang: Math.random() * Math.PI * 2, rad: 18 + Math.random() * 36, spd: 0.6 + Math.random() * 1.8, size: 1.0 + Math.random() * 2.5, type: i % 5 });
   }
 
   function fmtTotal(n) {
@@ -207,70 +152,54 @@
     return n >= 100 ? String(Math.round(n)) : n.toFixed(1);
   }
   function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
-
   function getTier(s) {
     if (s <= 0.05) return 0;
     if (s <= 100) return 1;
     if (s <= 150) return 2;
-    if (s < 200) return 3;
-    return 4;
+    if (s <= 200) return 3;
+    if (s <= 300) return 4;
+    if (s <= 400) return 5;
+    if (s < 500) return 6;
+    return 7;
   }
 
   function getPalette(theme, tier) {
     if (theme === 'singularity') {
-      if (tier <= 1) return ['#38bdf8', '#0284c7', '#e0f2fe'];
-      if (tier === 2) return ['#e879f9', '#9333ea', '#38bdf8'];
-      if (tier === 3) return ['#fb923c', '#ef4444', '#fde047'];
-      return ['#ffffff', '#fef08a', '#ef4444'];
+      if (tier <= 1) return ['#38bdf8', '#0284c7', '#e0f2fe', '#7dd3fc'];
+      if (tier <= 3) return ['#c084fc', '#818cf8', '#38bdf8', '#ffffff'];
+      if (tier <= 5) return ['#fb923c', '#e879f9', '#fde047', '#ffffff'];
+      return ['#ffffff', '#fde047', '#38bdf8', '#e879f9'];
     } else if (theme === 'cyber') {
-      if (tier <= 1) return ['#22d3ee', '#0891b2', '#cffafe'];
-      if (tier === 2) return ['#f43f5e', '#be123c', '#22d3ee'];
-      if (tier === 3) return ['#facc15', '#f43f5e', '#ffffff'];
-      return ['#ffffff', '#22d3ee', '#f43f5e'];
+      if (tier <= 1) return ['#00f0ff', '#0077ff', '#cffafe', '#67e8f9'];
+      if (tier <= 3) return ['#ff007f', '#ff2a55', '#00f0ff', '#ffffff'];
+      if (tier <= 5) return ['#ffe600', '#ff003c', '#00f0ff', '#ffffff'];
+      return ['#ffffff', '#00ff9d', '#ff003c', '#ffe600'];
     } else if (theme === 'chronograph') {
-      if (tier <= 1) return ['#f59e0b', '#b45309', '#fef3c7'];
-      if (tier === 2) return ['#fbbf24', '#ea580c', '#fef08a'];
-      if (tier === 3) return ['#f97316', '#dc2626', '#ffffff'];
-      return ['#ffffff', '#fef08a', '#f59e0b'];
+      if (tier <= 1) return ['#d4af37', '#8a6d1c', '#fef3c7', '#fcd34d'];
+      if (tier <= 3) return ['#f59e0b', '#e5a93c', '#fef08a', '#ffffff'];
+      if (tier <= 5) return ['#fb923c', '#fcd34d', '#ffffff', '#f59e0b'];
+      return ['#fffbeb', '#fef08a', '#f59e0b', '#ffffff'];
     } else if (theme === 'prism') {
-      if (tier <= 1) return ['#34d399', '#059669', '#a7f3d0'];
-      if (tier === 2) return ['#60a5fa', '#a855f7', '#34d399'];
-      if (tier === 3) return ['#f472b6', '#38bdf8', '#fef08a'];
-      return ['#ffffff', '#f472b6', '#38bdf8'];
+      if (tier <= 1) return ['#34d399', '#06b6d4', '#a7f3d0', '#6ee7b7'];
+      if (tier <= 3) return ['#38bdf8', '#818cf8', '#34d399', '#ffffff'];
+      if (tier <= 5) return ['#f472b6', '#38bdf8', '#fb7185', '#ffffff'];
+      return ['#ffffff', '#67e8f9', '#f472b6', '#a7f3d0'];
     } else {
-      if (tier <= 1) return ['#fb923c', '#c2410c', '#fed7aa'];
-      if (tier === 2) return ['#ef4444', '#b91c1c', '#facc15'];
-      if (tier === 3) return ['#fde047', '#ef4444', '#ffffff'];
-      return ['#ffffff', '#fef08a', '#ef4444'];
+      if (tier <= 1) return ['#f97316', '#9a3412', '#fed7aa', '#fdba74'];
+      if (tier <= 3) return ['#ef4444', '#f59e0b', '#fde047', '#ffffff'];
+      if (tier <= 5) return ['#ff3b30', '#facc15', '#ffffff', '#f97316'];
+      return ['#ffffff', '#fde047', '#ff3b30', '#f97316'];
     }
   }
 
   function triggerShockwaves(tier) {
-    if (burst) {
-      burst.classList.remove('go');
-      void burst.offsetWidth;
-      burst.classList.add('go');
-    }
-    if (burst2 && tier >= 2) {
-      setTimeout(function () {
-        if (!burst2) return;
-        burst2.classList.remove('go');
-        void burst2.offsetWidth;
-        burst2.classList.add('go');
-      }, 105);
-    }
-    if (burst3 && tier >= 3) {
-      setTimeout(function () {
-        if (!burst3) return;
-        burst3.classList.remove('go');
-        void burst3.offsetWidth;
-        burst3.classList.add('go');
-      }, 210);
-    }
+    if (burst) { burst.classList.remove('go'); void burst.offsetWidth; burst.classList.add('go'); }
+    if (burst2 && tier >= 2) { setTimeout(function () { if (!burst2) return; burst2.classList.remove('go'); void burst2.offsetWidth; burst2.classList.add('go'); }, tier >= 5 ? 70 : 100); }
+    if (burst3 && tier >= 3) { setTimeout(function () { if (!burst3) return; burst3.classList.remove('go'); void burst3.offsetWidth; burst3.classList.add('go'); }, tier >= 5 ? 140 : 200); }
   }
 
   var phase = 0;
-  function renderCanvas(tier, p01, p12, p23, pAll) {
+  function renderCanvas(tier, p01, pAll) {
     if (!ctx) return;
     var W = 112, H = 112, CX = 56, CY = 56;
     ctx.clearRect(0, 0, W, H);
@@ -278,264 +207,228 @@
 
     var theme = wrap.dataset.theme || 'singularity';
     var pal = getPalette(theme, tier);
-    phase += 0.025 + pAll * 0.25;
+    phase += 0.025 + pAll * 0.36;
 
-    // 0. 阈值突破瞬间白色闪爆波
     if (breakthroughFlash > 0.01) {
       ctx.save();
-      var flashR = 30 + (1 - breakthroughFlash) * 24;
+      var flashR = 26 + (1 - breakthroughFlash) * 28;
       ctx.beginPath();
       ctx.arc(CX, CY, flashR, 0, Math.PI * 2);
       ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 4.5 * breakthroughFlash;
-      ctx.globalAlpha = breakthroughFlash * 0.95;
+      ctx.lineWidth = (tier >= 5 ? 7 : 5) * breakthroughFlash;
+      ctx.globalAlpha = breakthroughFlash;
       ctx.stroke();
       ctx.restore();
-      breakthroughFlash *= 0.85;
+      breakthroughFlash *= 0.84;
     }
 
-    // 1. 高速向心吸积粒子流 (Tier0:3, Tier1:8..26, Tier2:52, Tier3:80, Tier4:110)
-    var count = tier === 0 ? 3 : (tier === 1 ? Math.round(8 + p01 * 18) : (tier === 2 ? 52 : (tier === 3 ? 80 : MAX_P)));
+    var counts = [3, Math.round(8 + p01 * 18), 50, 75, 100, 125, 145, MAX_P];
+    var count = counts[tier];
     for (var i = 0; i < count; i++) {
       var p = particles[i];
-      var dir = (tier >= 2 && p.type % 2 === 1) ? -1.6 : 1.0;
-      var angVel = (0.018 + pAll * 0.22) * p.spd * dir;
+      var dir = (tier >= 2 && p.type % 2 === 1) ? -1.8 : 1.0;
+      var angVel = (0.018 + pAll * 0.30) * p.spd * dir;
       p.ang += angVel;
-      p.rad -= (0.16 + pAll * 1.55) * p.spd;
-      if (p.rad < 20) {
-        p.rad = 45 + Math.random() * 9;
-        p.ang = Math.random() * Math.PI * 2;
+      var outward = (tier >= 5 && p.type === 0);
+      if (outward) {
+        p.rad += (0.8 + pAll * 2.4) * p.spd;
+        if (p.rad > 54) { p.rad = 22; p.ang = Math.random() * Math.PI * 2; }
+      } else {
+        p.rad -= (0.18 + pAll * 2.0) * p.spd;
+        if (p.rad < 19) { p.rad = 46 + Math.random() * 8.5; p.ang = Math.random() * Math.PI * 2; }
       }
-
       var x = CX + Math.cos(p.ang) * p.rad;
       var y = CY + Math.sin(p.ang) * p.rad;
-      var tailLen = 2.5 + pAll * 9.0;
-      var tx = CX + Math.cos(p.ang - angVel * tailLen) * (p.rad + 2.4);
-      var ty = CY + Math.sin(p.ang - angVel * tailLen) * (p.rad + 2.4);
-
+      var tailLen = 2.5 + pAll * 11.0;
+      var tx = CX + Math.cos(p.ang - angVel * tailLen) * (p.rad + (outward ? -2.8 : 2.8));
+      var ty = CY + Math.sin(p.ang - angVel * tailLen) * (p.rad + (outward ? -2.8 : 2.8));
       ctx.beginPath();
       ctx.moveTo(tx, ty);
       ctx.lineTo(x, y);
       ctx.strokeStyle = pal[p.type % pal.length];
-      ctx.lineWidth = p.size * (0.75 + pAll * 1.25);
+      ctx.lineWidth = p.size * (0.75 + pAll * 1.45);
       ctx.lineCap = 'round';
       ctx.globalAlpha = tier === 0 ? 0.25 : clamp(0.45 + pAll * 0.55, 0.45, 1);
       ctx.stroke();
     }
 
-    // 2. Tier >= 2 (>100): 公转/逆转卫星节点 + 跨环高压电弧折线
-    if (tier >= 2) {
-      var satCount = tier === 2 ? 4 : (tier === 3 ? 6 : 8);
-      var orbitR = tier === 2 ? 42 : (tier === 3 ? 44 : 46);
+    if (tier >= 5) {
+      var sides = tier === 5 ? 4 : (tier === 6 ? 6 : 8);
+      var polyR = tier === 7 ? 51 : (tier === 6 ? 49 : 47);
       ctx.save();
-      for (var s = 0; s < satCount; s++) {
-        var sa = phase * (s % 2 === 0 ? 1.6 : -1.9) + (Math.PI * 2 / satCount) * s;
-        var sx = CX + Math.cos(sa) * orbitR;
-        var sy = CY + Math.sin(sa) * orbitR;
-
+      ctx.translate(CX, CY);
+      for (var layer = 0; layer < (tier >= 6 ? 2 : 1); layer++) {
+        ctx.save();
+        ctx.rotate(phase * (layer === 0 ? 2.2 : -2.6));
         ctx.beginPath();
-        ctx.arc(sx, sy, tier === 4 ? 3.4 : (tier === 3 ? 2.8 : 2.2), 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
-        ctx.shadowColor = pal[0];
-        ctx.shadowBlur = 9;
-        ctx.globalAlpha = 0.98;
-        ctx.fill();
-
-        if (tier >= 3 || s % 2 === 0) {
-          ctx.beginPath();
-          var baseR = 29;
-          var bx = CX + Math.cos(sa) * baseR;
-          var by = CY + Math.sin(sa) * baseR;
-          var midR = (baseR + orbitR) * 0.5;
-          var jitter = (Math.random() - 0.5) * (tier === 4 ? 0.52 : 0.32);
-          var mx = CX + Math.cos(sa + jitter) * midR;
-          var my = CY + Math.sin(sa + jitter) * midR;
-          ctx.moveTo(bx, by);
-          ctx.lineTo(mx, my);
-          ctx.lineTo(sx, sy);
-          ctx.strokeStyle = tier === 4 ? '#ffffff' : pal[2];
-          ctx.lineWidth = tier === 4 ? 2.0 : 1.3;
-          ctx.globalAlpha = 0.9;
-          ctx.stroke();
+        for (var v = 0; v <= sides; v++) {
+          var va = (Math.PI * 2 / sides) * v;
+          var vr = polyR - (v % 2 === 0 ? 0 : (tier === 7 ? 6 : 4));
+          var vx = Math.cos(va) * vr;
+          var vy = Math.sin(va) * vr;
+          if (v === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
         }
+        ctx.strokeStyle = layer === 0 ? pal[0] : pal[2];
+        ctx.lineWidth = tier === 7 ? 2.2 : 1.6;
+        ctx.shadowColor = pal[0];
+        ctx.shadowBlur = 10;
+        ctx.globalAlpha = 0.92;
+        ctx.stroke();
+        ctx.restore();
       }
       ctx.restore();
     }
 
-    // 3. Tier >= 2 (>100): 几何日冕尖刺 (Tier2: 4道, Tier3: 8道, Tier4: 16道白热超新星光芒)
     if (tier >= 2) {
-      var spikes = tier === 2 ? 4 : (tier === 3 ? 8 : 16);
-      var innerR = tier >= 3 ? 30 : 33;
-      var outerR = tier === 2 ? (44 + p12 * 3.5) : (tier === 3 ? (48 + p23 * 4.5) : 54.5);
+      var satCounts = [0, 0, 4, 6, 8, 10, 12, 16];
+      var satCount = satCounts[tier];
+      var orbitR = tier >= 5 ? 46 : (tier >= 3 ? 44 : 42);
+      ctx.save();
+      var satCoords = [];
+      for (var s = 0; s < satCount; s++) {
+        var sa = phase * (s % 2 === 0 ? 1.8 : -2.2) + (Math.PI * 2 / satCount) * s;
+        var sx = CX + Math.cos(sa) * orbitR;
+        var sy = CY + Math.sin(sa) * orbitR;
+        satCoords.push([sx, sy, sa]);
+        ctx.beginPath();
+        ctx.arc(sx, sy, tier >= 6 ? 3.5 : (tier >= 4 ? 3.0 : 2.2), 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = pal[0];
+        ctx.shadowBlur = 10;
+        ctx.globalAlpha = 0.98;
+        ctx.fill();
+        if (tier >= 3 || s % 2 === 0) {
+          ctx.beginPath();
+          var baseR = 27;
+          var bx = CX + Math.cos(sa) * baseR;
+          var by = CY + Math.sin(sa) * baseR;
+          var midR = (baseR + orbitR) * 0.5;
+          var jitter = (Math.random() - 0.5) * (tier >= 6 ? 0.65 : 0.42);
+          var mx = CX + Math.cos(sa + jitter) * midR;
+          var my = CY + Math.sin(sa + jitter) * midR;
+          ctx.moveTo(bx, by); ctx.lineTo(mx, my); ctx.lineTo(sx, sy);
+          ctx.strokeStyle = tier >= 6 ? '#ffffff' : pal[2];
+          ctx.lineWidth = tier >= 6 ? 2.1 : 1.4;
+          ctx.globalAlpha = 0.92;
+          ctx.stroke();
+        }
+      }
+      if (tier >= 6 && satCoords.length > 2) {
+        ctx.beginPath();
+        for (var c = 0; c <= satCoords.length; c++) {
+          var pt = satCoords[c % satCoords.length];
+          var jx = pt[0] + (Math.random() - 0.5) * 4;
+          var jy = pt[1] + (Math.random() - 0.5) * 4;
+          if (c === 0) ctx.moveTo(jx, jy); else ctx.lineTo(jx, jy);
+        }
+        ctx.strokeStyle = pal[1];
+        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = 0.85;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    if (tier >= 2) {
+      var spikeCounts = [0, 0, 4, 8, 12, 16, 20, 24];
+      var spikes = spikeCounts[tier];
+      var innerR = tier >= 5 ? 27 : (tier >= 3 ? 29 : 33);
+      var outerR = tier >= 5 ? 54.5 : (tier === 4 ? 53.5 : (tier === 3 ? 50 : 45));
       ctx.save();
       ctx.translate(CX, CY);
-      ctx.rotate(phase * (tier === 4 ? 2.8 : (tier === 3 ? 1.9 : 1.15)));
+      ctx.rotate(phase * (tier >= 6 ? 3.4 : (tier >= 4 ? 2.5 : 1.5)));
       for (var k = 0; k < spikes; k++) {
         var a = (Math.PI * 2 / spikes) * k;
-        var wave = Math.sin(phase * 6.5 + k * 1.7) * (tier === 4 ? 4.5 : (tier === 3 ? 3.2 : 1.6));
-        var tipR = clamp(outerR + wave, innerR + 4, 54.5);
-        var halfW = tier === 4 ? 0.14 : (tier === 3 ? 0.115 : 0.085);
+        var wave = Math.sin(phase * 8 + k * 1.9) * (tier >= 6 ? 5.5 : 3.5);
+        var tipR = clamp(outerR + wave, innerR + 4, 54.8);
+        var halfW = tier >= 6 ? 0.15 : 0.11;
         ctx.beginPath();
         ctx.moveTo(Math.cos(a - halfW) * innerR, Math.sin(a - halfW) * innerR);
         ctx.lineTo(Math.cos(a) * tipR, Math.sin(a) * tipR);
         ctx.lineTo(Math.cos(a + halfW) * innerR, Math.sin(a + halfW) * innerR);
         ctx.closePath();
-        ctx.fillStyle = (k % 2 === 0) ? pal[0] : pal[2];
-        ctx.globalAlpha = tier === 4 ? 0.96 : (0.68 + p12 * 0.3);
+        ctx.fillStyle = pal[k % pal.length];
+        ctx.globalAlpha = tier >= 6 ? 0.96 : 0.78;
         ctx.fill();
       }
       ctx.restore();
     }
-
-    ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
   }
 
   function paint() {
-    var ds = targetSpeed - shownSpeed;
-    var dt = targetTotal - shownTotal;
-    if (Math.abs(ds) < 0.05) shownSpeed = targetSpeed; else shownSpeed += ds * 0.26;
-    if (Math.abs(dt) < 1) shownTotal = targetTotal; else shownTotal += dt * 0.26;
-
-    if (!wrap.classList.contains('offline') && !wrap.classList.contains('confirm')) {
-      spd.textContent = fmtSpeed(shownSpeed);
-    }
+    var ds = targetSpeed - shownSpeed, dt = targetTotal - shownTotal;
+    if (Math.abs(ds) < 0.05) shownSpeed = targetSpeed; else shownSpeed += ds * 0.28;
+    if (Math.abs(dt) < 1) shownTotal = targetTotal; else shownTotal += dt * 0.28;
+    if (!wrap.classList.contains('offline') && !wrap.classList.contains('confirm')) spd.textContent = fmtSpeed(shownSpeed);
     total.textContent = fmtTotal(shownTotal);
 
-    var s = clamp(shownSpeed, 0, 200);
+    var s = clamp(shownSpeed, 0, 500);
     var tier = getTier(shownSpeed);
-
     if (tier > lastTier && tier >= 2) {
-      breakthroughFlash = 1.0;
-      triggerShockwaves(tier);
-      wrap.classList.remove('pop');
-      void wrap.offsetWidth;
-      wrap.classList.add('pop');
+      breakthroughFlash = 1.0; triggerShockwaves(tier);
+      wrap.classList.remove('pop'); void wrap.offsetWidth; wrap.classList.add('pop');
     }
     lastTier = tier;
     wrap.dataset.tier = String(tier);
 
-    var p01 = clamp(s / 100, 0, 1);
-    var p12 = clamp((s - 100) / 50, 0, 1);
-    var p23 = clamp((s - 150) / 50, 0, 1);
-    var pAll = clamp(s / 200, 0, 1);
-
-    var spin = s <= 0.05 ? 11 : clamp(8.5 / (1 + Math.pow(s / 28, 1.7)), 0.24, 8.5);
-    var spinRev = clamp(spin * 1.25, 0.30, 11);
+    var p01 = clamp(s / 100, 0, 1), pAll = clamp(s / 500, 0, 1);
+    var spin = s <= 0.05 ? 11 : clamp(8.5 / (1 + Math.pow(s / 32, 1.55)), 0.14, 8.5);
+    var spinRev = clamp(spin * 1.25, 0.18, 11);
 
     wrap.style.setProperty('--p01', p01.toFixed(3));
-    wrap.style.setProperty('--p12', p12.toFixed(3));
-    wrap.style.setProperty('--p23', p23.toFixed(3));
     wrap.style.setProperty('--pall', pAll.toFixed(3));
     wrap.style.setProperty('--spin', spin.toFixed(2) + 's');
     wrap.style.setProperty('--spin-rev', spinRev.toFixed(2) + 's');
 
-    renderCanvas(tier, p01, p12, p23, pAll);
+    renderCanvas(tier, p01, pAll);
 
     if (tier >= 2 && !wrap.classList.contains('offline')) {
-      var interval = tier === 4 ? 300 : (tier === 3 ? 500 : 900);
+      var intervals = [0, 0, 880, 520, 360, 260, 190, 140];
       var now = Date.now();
-      if (now - lastPulse >= interval) {
-        lastPulse = now;
-        triggerShockwaves(tier);
-      }
+      if (now - lastPulse >= intervals[tier]) { lastPulse = now; triggerShockwaves(tier); }
     }
-
     requestAnimationFrame(paint);
-  }
-
-  function fireBurst() {
-    var now = Date.now();
-    if (now - lastPulse < 750) return;
-    lastPulse = now;
-    triggerShockwaves(1);
   }
 
   function applyBallData(d) {
     var speed = Number(d.live && d.live.outTokPerSec) || 0;
     var today = Number(d.today && d.today.total) || 0;
     var busy = (d.live && d.live.active === true) || speed > 0.05;
-
     targetSpeed = speed;
-    if (haveData && today > targetTotal + 1) fireBurst();
-    targetTotal = today;
-    haveData = true;
-
-    dot.classList.toggle('on', busy);
-    wrap.classList.toggle('idle', !busy);
-    wrap.classList.remove('offline');
-
-    if (confirmUntil && Date.now() > confirmUntil) {
-      confirmUntil = 0;
-      wrap.classList.remove('confirm');
-    }
+    if (haveData && today > targetTotal + 1) { var now = Date.now(); if (now - lastPulse >= 750) { lastPulse = now; triggerShockwaves(1); } }
+    targetTotal = today; haveData = true;
+    dot.classList.toggle('on', busy); wrap.classList.toggle('idle', !busy); wrap.classList.remove('offline');
+    if (confirmUntil && Date.now() > confirmUntil) { confirmUntil = 0; wrap.classList.remove('confirm'); }
   }
 
   function tick() {
     if (simMode) return;
     fetch('/api/ball?window=60', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function (d) {
-        if (d.error) throw new Error(d.error);
-        applyBallData(d);
-      })
-      .catch(function () {
-        if (simMode) return;
-        wrap.classList.add('offline');
-        wrap.classList.remove('idle');
-        dot.classList.remove('on');
-        spd.textContent = '离线';
-      });
+      .then(function (d) { if (d.error) throw new Error(d.error); applyBallData(d); })
+      .catch(function () { if (simMode) return; wrap.classList.add('offline'); wrap.classList.remove('idle'); dot.classList.remove('on'); spd.textContent = '离线'; });
   }
 
-  window.addEventListener('message', function (ev) {
-    if (ev.data && ev.data.type === 'sim_ball') {
-      simMode = true;
-      applyBallData(ev.data.payload);
-    }
-  });
-
-  wrap.addEventListener('mousedown', function (ev) {
-    if (ev.button !== 0) return;
-    downX = ev.screenX;
-    downY = ev.screenY;
-    dragging = false;
-  });
-
+  window.addEventListener('message', function (ev) { if (ev.data && ev.data.type === 'sim_ball') { simMode = true; applyBallData(ev.data.payload); } });
+  wrap.addEventListener('mousedown', function (ev) { if (ev.button !== 0) return; downX = ev.screenX; downY = ev.screenY; dragging = false; });
   document.addEventListener('mousemove', function (ev) {
     if (ev.buttons !== 1 || dragging) return;
     if (Math.abs(ev.screenX - downX) > 4 || Math.abs(ev.screenY - downY) > 4) {
-      dragging = true;
-      suppressClick = true;
-      setTimeout(function () { suppressClick = false; }, 800);
+      dragging = true; suppressClick = true; setTimeout(function () { suppressClick = false; }, 800);
       if (ipc) ipc.postMessage('drag');
     }
   });
-
   wrap.addEventListener('click', function () {
     if (suppressClick) { suppressClick = false; return; }
-    if (confirmUntil) {
-      confirmUntil = 0;
-      wrap.classList.remove('confirm');
-      return;
-    }
-    if (ipc) ipc.postMessage('toggle');
-    else window.open('/panel', '_blank');
+    if (confirmUntil) { confirmUntil = 0; wrap.classList.remove('confirm'); return; }
+    if (ipc) ipc.postMessage('toggle'); else window.open('/panel', '_blank');
   });
-
   wrap.addEventListener('contextmenu', function (ev) {
-    ev.preventDefault();
-    if (!ipc) return;
+    ev.preventDefault(); if (!ipc) return;
     if (confirmUntil) { ipc.postMessage('quit'); return; }
-    confirmUntil = Date.now() + 2200;
-    wrap.classList.add('confirm');
-    spd.textContent = '退出?';
-    setTimeout(function () {
-      if (confirmUntil) {
-        confirmUntil = 0;
-        wrap.classList.remove('confirm');
-      }
-    }, 2300);
+    confirmUntil = Date.now() + 2200; wrap.classList.add('confirm'); spd.textContent = '退出?';
+    setTimeout(function () { if (confirmUntil) { confirmUntil = 0; wrap.classList.remove('confirm'); } }, 2300);
   });
 
   requestAnimationFrame(paint);

@@ -3,122 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Console · Solar Foundry</title>
+<title>Token Console</title>
 <style>
-  :root{
-    color-scheme:dark;
-    --bg:#0f0605; --panel:#1c0b09; --line:#3b1813;
-    --text:#f8fafc; --dim:#94a3b8; --faint:#64748b;
-    --accent:#fb923c; --accent2:#dc2626; --glow:rgba(56,189,248,.16);
-    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
-  }
-  .shell[data-tier="2"]{--accent:#e879f9;--accent2:#9333ea;--glow:rgba(232,121,249,.26)}
-  .shell[data-tier="3"]{--accent:#fb923c;--accent2:#dc2626;--glow:rgba(249,115,22,.32)}
-  .shell[data-tier="4"]{--accent:#fef08a;--accent2:#f59e0b;--glow:rgba(254,240,138,.4)}
-
   *{box-sizing:border-box}
   html,body{height:100%;margin:0;background:transparent;overflow:hidden;user-select:none}
-  body{color:var(--text);font-variant-numeric:tabular-nums;font:12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
-
-  .shell{position:relative;height:100%;display:flex;border-radius:16px;overflow:hidden;background:var(--bg);
-    border:1px solid var(--line);box-shadow:0 22px 60px rgba(0,0,0,.78);transition:border-color .25s, box-shadow .25s}
-  .shell[data-tier="2"]{border-color:rgba(232,121,249,.6)}
-  .shell[data-tier="3"]{border-color:rgba(249,115,22,.8)}
-  .shell[data-tier="4"]{border-color:#fef08a;box-shadow:0 0 42px rgba(245,158,11,.35)}
-
-  .rail{width:8px;flex:none;background:linear-gradient(180deg, var(--accent), var(--accent2), transparent);cursor:grab;position:relative;transition:background .25s}
-  .rail::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg, rgba(0,0,0,.35) 0 3px, transparent 3px 6px)}
-
-  .content{flex:1;min-width:0;display:flex;flex-direction:column;
-    background-image:radial-gradient(650px 260px at 85% 0%, var(--glow) 0%, transparent 65%)}
-
-  .bar{flex:none;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line);background:rgba(6,9,17,.85)}
+  body{color:var(--text);font-variant-numeric:tabular-nums;font:12px/1.4 var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif)}
+  .shell{position:relative;height:100%;display:flex;overflow:hidden;background:var(--bg);transition:border-color .2s, box-shadow .2s}
+  .content{flex:1;min-width:0;display:flex;flex-direction:column}
+  .bar{flex:none;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px}
   .brand{display:flex;align-items:center;gap:8px}
-  .logo{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#050811;font-weight:900}
-  .brand b{font-size:13.5px;letter-spacing:.3px}
-  .tag{padding:1px 7px;border-radius:4px;font-size:10px;color:var(--accent);border:1px solid var(--line);background:rgba(255,255,255,.03)}
-  .periods{display:flex;gap:2px;background:#0a0f1c;border:1px solid var(--line);padding:2px;border-radius:8px}
-  .periods button{border:0;background:transparent;color:var(--dim);font:11px/1 inherit;padding:5px 8px;border-radius:6px;cursor:pointer}
-  .periods button.active{background:#172238;color:var(--accent);font-weight:700}
+  .logo{width:24px;height:24px;display:grid;place-items:center;font-weight:900;flex:none}
+  .brand b{font-size:13.5px;letter-spacing:.4px}
+  .tag{padding:1px 7px;font-size:10px;white-space:nowrap}
+  .periods{display:flex;gap:2px;padding:2px}
+  .periods button{border:0;background:transparent;color:var(--dim);font:11px/1 inherit;padding:5px 8px;cursor:pointer;transition:.15s}
   .spacer{flex:1}
   .meta{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:10.5px}
-  .dot{width:6px;height:6px;border-radius:50%;background:#475569}
-  .dot.ok{background:#34d399;box-shadow:0 0 8px #34d399}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--faint)}
+  .dot.ok{background:var(--ok, #34d399);box-shadow:0 0 8px var(--ok, #34d399)}
   .dot.err{background:#f87171}
-  .icon-btn{border:1px solid var(--line);background:#0c1220;color:var(--dim);border-radius:7px;height:24px;padding:0 8px;font:11px/1 inherit;cursor:pointer}
-  .icon-btn:hover{color:#fff;border-color:var(--accent)}
-
+  .icon-btn{height:24px;padding:0 8px;font:11px/1 inherit;cursor:pointer;transition:.15s}
   main{flex:1;min-height:0;overflow-y:auto;padding:10px 12px 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;scrollbar-width:none}
   main::-webkit-scrollbar{display:none}
-
-  .card{min-width:0;background:rgba(12,18,32,.92);border:1px solid var(--line);border-radius:12px;padding:10px 12px;overflow:hidden;position:relative;transition:border-color .25s}
+  .card{min-width:0;padding:10px 12px;overflow:hidden;position:relative;transition:all .2s}
   .card.link{cursor:pointer}
-  .card.link:hover{border-color:var(--accent);background:#10192c}
   .span2{grid-column:span 2}
-
-  .hero-live{border-color:rgba(148,163,184,.28);background:linear-gradient(135deg, rgba(15,23,42,.95) 0%, rgba(12,18,32,.9) 100%)}
-  .shell[data-tier="2"] .hero-live,.shell[data-tier="3"] .hero-live,.shell[data-tier="4"] .hero-live{border-color:var(--accent)}
   .head{display:flex;align-items:center;gap:8px}
   .head h3{margin:0;font-size:10.5px;font-weight:700;color:var(--dim);letter-spacing:.5px}
-  .tier-badge{font-family:var(--mono);font-size:9.5px;padding:1px 7px;border-radius:4px;background:var(--glow);color:var(--accent);font-weight:700;border:1px solid rgba(255,255,255,.1)}
+  .tier-badge{font-family:var(--mono);font-size:9.5px;padding:1px 7px;font-weight:700}
   .head .hint{font-size:9.5px;color:var(--faint);margin-left:auto}
   .head .arrow,.head .delta{margin-left:auto;color:var(--accent);font-size:11px}
-
-  .meter-track{height:6px;border-radius:3px;background:#070b14;border:1px solid var(--line);margin-top:8px;overflow:hidden;position:relative}
-  .meter-track i{display:block;height:100%;width:0%;background:linear-gradient(90deg, #38bdf8 0%, #e879f9 55%, #fb923c 80%, #fef08a 100%);transition:width .2s ease}
+  .meter-track{height:6px;margin-top:8px;overflow:hidden;position:relative}
+  .meter-track i{display:block;height:100%;width:0%;transition:width .2s ease}
   .meter-ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;color:var(--faint);margin-top:3px}
-
   .live-body{display:flex;align-items:flex-end;gap:12px;margin-top:6px}
   .live-body .big{display:flex;align-items:baseline;gap:4px;min-width:124px}
   .live-body .big b{font-family:var(--mono);font-size:36px;font-weight:800;line-height:1;color:var(--accent);letter-spacing:-1px}
   .live-body .big span,.live-body .big em{font-size:9.5px;color:var(--dim);font-style:normal}
   .spark{flex:1;height:48px;display:flex;align-items:flex-end;gap:2px}
-  .spark i{flex:1;border-radius:2px 2px 0 0;background:linear-gradient(180deg,var(--accent),var(--accent2))}
-
+  .spark i{flex:1}
   .big2{display:flex;align-items:baseline;gap:4px;margin-top:4px}
   .big2 b{font-family:var(--mono);font-size:24px;font-weight:700}
   .big2 span{font-size:9.5px;color:var(--faint)}
   .foot{margin-top:5px;font-size:9.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .split{display:flex;height:4px;border-radius:2px;overflow:hidden;background:#1e293b;margin-top:7px}
+  .split{display:flex;height:4px;overflow:hidden;margin-top:7px}
   .split i{display:block;height:100%}
-  .split .in{background:linear-gradient(90deg,var(--accent2),var(--accent))}
-  .split .out{background:#475569}
-
   .cache-wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
   .donut{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
-    background:conic-gradient(var(--accent) calc(var(--pct, 0) * 1%), #1e293b 0);position:relative}
-  .donut::after{content:"";width:30px;height:30px;border-radius:50%;background:#0c1220}
-
+    background:conic-gradient(var(--accent) calc(var(--pct, 0) * 1%), var(--track, #1e293b) 0);position:relative}
+  .donut::after{content:"";width:30px;height:30px;border-radius:50%;background:var(--panel-solid, #0c1220)}
   .mini-row{margin-top:6px}
   .mini-top{display:flex;align-items:baseline;gap:8px;font-size:11px}
   .mini-top .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mini-top .vv{font-family:var(--mono);font-size:10px;color:var(--accent)}
-  .mbar{height:3px;border-radius:2px;background:#1e293b;margin-top:4px;overflow:hidden}
-  .mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+  .mbar{height:3px;margin-top:4px;overflow:hidden}
+  .mbar i{display:block;height:100%}
   .mini-row.sess{display:flex;align-items:center;gap:8px;margin-top:5px}
   .mini-row.sess .idx{width:14px;font-family:var(--mono);font-size:9px;color:var(--accent)}
   .mini-row.sess .info{flex:1;min-width:0}
   .mini-row.sess .t{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mini-row.sess .s{font-size:9.5px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mini-row.sess .v{font-family:var(--mono);font-size:10px;color:var(--accent)}
-
   .trend{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:7px}
   .trend .tb{flex:1;height:100%;display:flex;align-items:flex-end}
-  .trend .tb i{display:block;width:100%;border-radius:2px 2px 0 0;min-height:2px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
-
+  .trend .tb i{display:block;width:100%;min-height:2px}
   .stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px 12px}
   .stat span{display:block;font-size:9px;color:var(--faint)}
   .stat b{font-family:var(--mono);font-size:12px}
   .chips{margin-left:auto;display:flex;gap:6px}
-  .chips button{border:1px solid var(--line);background:#070b14;color:var(--dim);border-radius:6px;padding:4px 9px;font:9.5px/1 inherit;cursor:pointer}
-  .chips button:hover{color:var(--accent);border-color:var(--accent)}
-
-  .sheet{position:absolute;left:8px;right:0;top:52px;bottom:0;z-index:30;display:flex;flex-direction:column;background:var(--bg);transform:translateY(102%);transition:transform .22s}
+  .chips button{padding:4px 9px;font:9.5px/1 inherit;cursor:pointer}
+  .sheet{position:absolute;left:0;right:0;top:52px;bottom:0;z-index:30;display:flex;flex-direction:column;background:var(--bg);transform:translateY(102%);transition:transform .22s}
   .sheet.open{transform:none}
   .sheet-head{height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line)}
   .sheet-head h3{margin:0;font-size:12.5px}
   .sheet-head .meta2{color:var(--faint);font-size:10px}
-  .back{border:1px solid var(--line);background:#0c1220;color:#fff;border-radius:7px;width:26px;height:24px;cursor:pointer}
+  .back{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:6px;width:26px;height:24px;cursor:pointer}
   .sheet-body{flex:1;overflow-y:auto;padding:4px 14px 16px;scrollbar-width:none}
   .drow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
   .drow .t{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -127,12 +86,52 @@
   .drow .v small{display:block;font-size:9px;color:var(--faint);text-align:right}
   .empty{padding:24px 0;text-align:center;color:var(--faint)}
   .rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-  .rel-grid .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+  .rel-grid .box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
   .rel-grid .box span{display:block;font-size:9px;color:var(--faint)}
   .rel-grid .box b{font-family:var(--mono);font-size:18px}
   .err-num{color:#f87171}.warn-num{color:#fbbf24}
   .toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,20px);background:#2a1620;border:1px solid #f87171;color:#fff;padding:7px 12px;border-radius:8px;font-size:10.5px;opacity:0;transition:.2s;pointer-events:none;z-index:60}
   .toast.show{opacity:1;transform:translate(-50%,0)}
+  
+:root{
+  --bg:#100807; --panel:#1a0d0b; --panel-solid:#1a0d0b; --line:#3d1c16; --track:#2b120e;
+  --text:#fff7ed; --dim:#fdba74; --faint:#9a4c36; --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --accent:#f97316; --accent2:#9a3412; --glow:rgba(249,115,22,.22); --ok:#fb923c;
+}
+.shell[data-tier="2"]{--accent:#ef4444;--accent2:#991b1b;--glow:rgba(239,68,68,.3)}
+.shell[data-tier="3"]{--accent:#f59e0b;--accent2:#dc2626;--glow:rgba(245,158,11,.36)}
+.shell[data-tier="4"]{--accent:#facc15;--accent2:#ea580c;--glow:rgba(250,204,21,.42)}
+.shell[data-tier="5"]{--accent:#ff3b30;--accent2:#f59e0b;--glow:rgba(255,59,48,.48)}
+.shell[data-tier="6"]{--accent:#fde047;--accent2:#ef4444;--glow:rgba(253,224,71,.54)}
+.shell[data-tier="7"]{--accent:#ffffff;--accent2:#f97316;--glow:rgba(255,255,255,.6)}
+.shell{border-radius:10px;border:2px solid var(--line);box-shadow:0 22px 60px rgba(30,5,0,.85)}
+.shell[data-tier="3"],.shell[data-tier="4"],.shell[data-tier="5"],.shell[data-tier="6"],.shell[data-tier="7"]{border-color:var(--accent);box-shadow:inset 0 -30px 60px -20px var(--glow), 0 0 36px var(--glow)}
+.rail{width:10px;flex:none;cursor:grab;background:linear-gradient(180deg,var(--accent),var(--accent2));border-right:1px solid #000}
+.content{background-image:radial-gradient(600px 300px at 50% 105%,var(--glow),transparent 65%)}
+.bar{border-bottom:2px solid var(--line);background:#140908}
+.logo{border-radius:4px;background:linear-gradient(180deg,var(--accent),var(--accent2));color:#100807;box-shadow:0 0 12px var(--glow)}
+.tag{border-radius:3px;background:#2b120e;color:var(--accent);border:1px solid var(--line)}
+.periods{border-radius:5px;background:#100807;border:1px solid var(--line)}
+.periods button.active{background:var(--accent);color:#100807;border-radius:3px;font-weight:800}
+.icon-btn{border:1px solid var(--line);background:#1f0f0d;color:var(--dim);border-radius:4px}
+.icon-btn:hover{border-color:var(--accent);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.5)}
+.card.link:hover{border-color:var(--accent);background:#24110e}
+.hero-live{border-bottom:2px solid var(--accent)}
+.tier-badge{border-radius:3px;background:var(--accent);color:#100807}
+.meter-track{border-radius:2px;background:#100807;border:1px solid var(--line)}
+.meter-track i{background:linear-gradient(90deg,#dc2626,#f97316,#fde047,#ffffff)}
+.spark i{border-radius:1px 1px 0 0;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.split{border-radius:2px;background:#2b120e}
+.split .in{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.split .out{background:#5c2a1e}
+.mbar{border-radius:2px;background:#2b120e}
+.mbar i{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.trend .tb i{border-radius:1px 1px 0 0;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.chips button{border:1px solid var(--line);background:#140908;color:var(--dim);border-radius:4px}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+.sheet{left:10px}
+
 </style>
 </head>
 <body>
@@ -151,11 +150,10 @@
       <button class="icon-btn" id="browser" title="在浏览器中打开">↗</button>
       <button class="icon-btn" id="hide" title="收起面板">收起</button>
     </div>
-
     <main id="main">
       <section class="card span2 hero-live">
         <div class="head">
-          <h3>实时推力引擎</h3>
+          <h3>核心热能输出</h3>
           <span class="tier-badge" id="tierBadge">IDLE · 静默</span>
           <span class="hint" id="liveHint">近 60 秒</span>
         </div>
@@ -164,17 +162,15 @@
           <div class="spark" id="spark"></div>
         </div>
         <div class="meter-track"><i id="speedMeterFill"></i></div>
-        <div class="meter-ticks"><span>0</span><span>50</span><span>100 裂变</span><span>150 狂暴</span><span>200 封顶</span></div>
+        <div class="meter-ticks"><span>0</span><span>100</span><span>150</span><span>200</span><span>300</span><span>400</span><span>500</span></div>
         <div class="foot" id="liveFoot">—</div>
       </section>
-
       <section class="card">
         <div class="head"><h3 id="totalTitle">今日总量</h3><span class="delta" id="delta"></span></div>
         <div class="big2"><b id="totalVal">—</b><span>tokens</span></div>
         <div class="split"><i class="in" id="splitIn"></i><i class="out" id="splitOut"></i></div>
         <div class="foot" id="totalFoot"></div>
       </section>
-
       <section class="card">
         <div class="head"><h3>缓存命中</h3><span class="hint">cache / input</span></div>
         <div class="cache-wrap">
@@ -183,27 +179,22 @@
         </div>
         <div class="foot" id="cacheFoot"></div>
       </section>
-
       <section class="card link" data-detail="models">
         <div class="head"><h3>模型算力分布</h3><span class="arrow">›</span></div>
         <div class="mini" id="modelMini"></div>
       </section>
-
       <section class="card link" data-detail="projects">
         <div class="head"><h3>项目消耗排行</h3><span class="arrow">›</span></div>
         <div class="mini" id="projectMini"></div>
       </section>
-
       <section class="card span2 link" data-detail="sessions">
         <div class="head"><h3>活跃会话栈</h3><span class="hint">按 token 排序</span><span class="arrow">›</span></div>
         <div class="mini" id="sessionMini"></div>
       </section>
-
       <section class="card span2">
         <div class="head"><h3>周期吞吐趋势</h3><span class="hint" id="trendHint">今日分时</span></div>
         <div class="trend" id="trend"></div>
       </section>
-
       <section class="card span2 stats">
         <div class="stat"><span>输出速度 p50</span><b id="p50">—</b></div>
         <div class="stat"><span>p90</span><b id="p90">—</b></div>
@@ -218,13 +209,8 @@
       </section>
     </main>
   </div>
-
   <div class="sheet" id="sheet">
-    <div class="sheet-head">
-      <button class="back" id="back">←</button>
-      <h3 id="sheetTitle"></h3>
-      <span class="meta2" id="sheetMeta"></span>
-    </div>
+    <div class="sheet-head"><button class="back" id="back">←</button><h3 id="sheetTitle"></h3><span class="meta2" id="sheetMeta"></span></div>
     <div class="sheet-body" id="sheetBody"></div>
   </div>
   <div class="toast" id="toast"></div>
@@ -260,8 +246,11 @@
     if (s <= 0.05) return 0;
     if (s <= 100) return 1;
     if (s <= 150) return 2;
-    if (s < 200) return 3;
-    return 4;
+    if (s <= 200) return 3;
+    if (s <= 300) return 4;
+    if (s <= 400) return 5;
+    if (s < 500) return 6;
+    return 7;
   }
   function toast(msg) {
     var el = $('toast');
@@ -282,12 +271,21 @@
     $('liveSpeed').textContent =
       speed < 0.05 ? '0' : (speed >= 100 ? String(Math.round(speed)) : speed.toFixed(1));
 
-    var tierBadges = ['IDLE · 静默', 'TIER 1 · 0-100 蓄能', 'TIER 2 · >100 裂变电弧', 'TIER 3 · >150 狂暴过载', 'TIER 4 · ≥200 奇点超新星'];
+    var tierBadges = [
+      'IDLE · 静默',
+      'T1 · 0-100 蓄能',
+      'T2 · >100 裂变',
+      'T3 · >150 狂暴',
+      'T4 · >200 聚变',
+      'T5 · >300 撕裂',
+      'T6 · >400 伽马',
+      'T7 · ≥500 封顶'
+    ];
     var badgeEl = $('tierBadge');
     if (badgeEl) badgeEl.textContent = tierBadges[tier];
 
     var meterFill = $('speedMeterFill');
-    if (meterFill) meterFill.style.width = Math.min(100, (speed / 200) * 100).toFixed(1) + '%';
+    if (meterFill) meterFill.style.width = Math.min(100, (speed / 500) * 100).toFixed(1) + '%';
 
     $('liveHint').textContent = active ? ('运行中 · 近 ' + d.live.windowSec + ' 秒') : '空闲';
     $('liveCalls').textContent = d.live.calls > 0 ? '· ' + d.live.calls + ' 次' : '';

@@ -1,6 +1,6 @@
 [package]
 name = "token-ball"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "ZCode Token 悬浮球：左边缘常驻小球，点击展开完整看板"
 
